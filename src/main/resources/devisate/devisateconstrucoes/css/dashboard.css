@@ -1,0 +1,24 @@
+.card-dashboard{
+-fx-pref-width: 250px;
+-fx-background-color: #20293D;
+-fx-border-width: 2px;
+-fx-border-color: #4f6186;
+-fx-border-radius: 20px;
+-fx-background-radius: 20px;
+-fx-padding: 20;
+}
+.label{
+-fx-text-fill: #A3AEC2;
+-fx-font-size: 15px;
+-fx-font-weight: 800;
+}
+.texto-dashboard{
+-fx-font-weight: bold;
+-fx-text-fill: #A3AEC2;
+-fx-font-size: 65px;
+}
+
+
+.fundo{
+-fx-background-color: linear-gradient(from 73.0% 0.0% to 0.0% 100.0%, #090c13 0.0%, #090c13 0.5263%, #21192e 100.0%);
+}

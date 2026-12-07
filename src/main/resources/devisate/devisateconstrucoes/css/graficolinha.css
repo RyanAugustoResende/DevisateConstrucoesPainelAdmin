@@ -1,0 +1,63 @@
+
+/* Fundo do gráfico */
+.chart {
+        -fx-background-color: #20293d;
+        -fx-border-width: 2px;
+        -fx-border-color: #4f6186;
+        -fx-border-radius: 20px;
+        -fx-background-radius: 20px;
+}
+
+/* Área interna */
+.chart-plot-background {
+    -fx-background-color:  #20293d;
+}
+
+/* Linhas de grade */
+.chart-horizontal-grid-lines {
+    -fx-stroke: #334155;
+}
+
+.chart-vertical-grid-lines {
+    -fx-stroke: #334155;
+}
+
+/* Título */
+.chart-title {
+    -fx-text-fill: #A3AEC2;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* Texto dos eixos */
+.axis-label {
+    -fx-text-fill: #A3AEC2;
+    -fx-font-size: 12px;
+}
+
+/* Números dos eixos */
+.axis {
+    -fx-tick-label-fill: #A3AEC2;
+}
+
+/* Legenda */
+.chart-legend {
+    -fx-background-color: transparent;
+}
+
+.chart-legend-item {
+    -fx-text-fill: #A3AEC2;
+}
+
+/* Linha do gráfico */
+.default-color0.chart-series-line {
+    -fx-stroke: #38BDF8;
+    -fx-stroke-width: 3px;
+}
+
+/* Pontos do gráfico */
+.default-color0.chart-line-symbol {
+    -fx-background-color: #38BDF8, #A3AEC2;
+    -fx-background-radius: 8px;
+    -fx-padding: 5px;
+}

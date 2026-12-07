@@ -1,0 +1,42 @@
+
+/* Fundo do gráfico */
+.chart {
+    -fx-background-color: #20293d;
+    -fx-border-width: 2px;
+    -fx-border-color: #4f6186;
+    -fx-border-radius: 20px;
+    -fx-background-radius: 20px;
+}
+
+/* Área interna */
+.chart-content {
+    -fx-padding: w0px;
+}
+
+/* Título */
+.chart-title {
+    -fx-text-fill: #A3AEC2;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* Legenda */
+.chart-legend {
+    -fx-background-color: #bf343400;
+}
+
+.chart-legend-item {
+    -fx-text-fill: #A3AEC2;
+}
+
+/* Textos das fatias */
+.chart-pie-label {
+    -fx-fill: #A3AEC2;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* Linhas que ligam os textos às fatias */
+.chart-pie-label-line {
+    -fx-stroke: #A3AEC2;
+}
