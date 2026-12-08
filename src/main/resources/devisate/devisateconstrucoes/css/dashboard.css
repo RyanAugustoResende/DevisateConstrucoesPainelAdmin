@@ -1,24 +1,293 @@
-.card-dashboard{
--fx-pref-width: 250px;
--fx-background-color: #20293D;
--fx-border-width: 2px;
--fx-border-color: #4f6186;
--fx-border-radius: 20px;
--fx-background-radius: 20px;
--fx-padding: 20;
+
+/* Fundo principal */
+#dashboard {
+    -fx-background-color: #101827;
 }
-.label{
--fx-text-fill: #A3AEC2;
--fx-font-size: 15px;
--fx-font-weight: 800;
+
+/* Menu lateral */
+#sidebar {
+    -fx-background-color: #151f31;
+    -fx-padding: 25px 15px 20px 15px;
+    -fx-pref-width: 220px;
 }
-.texto-dashboard{
--fx-font-weight: bold;
--fx-text-fill: #A3AEC2;
--fx-font-size: 65px;
+
+/* Logo */
+#logo {
+    -fx-text-fill: #38bdf8;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+#logoSubtitulo {
+    -fx-text-fill: #A3AEC2;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* Título do menu */
+#menuTitulo {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+}
+
+/* Botões do menu */
+#menuAtivo,
+#menuEquipamentos,
+#menuClientes,
+#menuEmprestimos,
+#menuManutencoes,
+#menuSair {
+    -fx-background-color: transparent;
+    -fx-text-fill: #A3AEC2;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-padding: 12px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+#menuAtivo {
+    -fx-background-color: #263750;
+    -fx-text-fill: #38bdf8;
+}
+
+#menuAtivo:hover,
+#menuEquipamentos:hover,
+#menuClientes:hover,
+#menuEmprestimos:hover,
+#menuManutencoes:hover {
+    -fx-background-color: #263750;
+    -fx-text-fill: white;
+}
+
+#menuSair {
+    -fx-text-fill: #f87171;
+}
+
+#menuSair:hover {
+    -fx-background-color: #3b202b;
+}
+
+/* Conteúdo */
+#conteudo {
+    -fx-background-color: #101827;
+    -fx-padding: 25px;
+}
+
+/* Cabeçalho */
+#cabecalho {
+    -fx-padding: 0 0 15px 0;
+    -fx-border-color: transparent transparent #29364a transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+#titulo {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+#subtitulo {
+    -fx-text-fill: #8492a8;
+    -fx-font-size: 13px;
+}
+
+#usuario {
+    -fx-text-fill: #38bdf8;
+    -fx-background-color: #1e3047;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 15px;
+}
+
+/* Título da seção */
+#tituloSecao {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+#descricao {
+    -fx-text-fill: #8492a8;
+    -fx-font-size: 13px;
 }
 
 
-.fundo{
--fx-background-color: linear-gradient(from 73.0% 0.0% to 0.0% 100.0%, #090c13 0.0%, #090c13 0.5263%, #21192e 100.0%);
+#cardEquipamentos,
+#cardClientes,
+#cardLocacoes {
+    -fx-background-color: #202d42;
+    -fx-border-color: #344966;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 15px;
+    -fx-pref-width: 170px;
+    -fx-min-width: 140px;
+    -fx-pref-height: 85px;
+    -fx-spacing: 10px;
+}
+
+#cardEquipamentos:hover,
+#cardClientes:hover,
+#cardLocacoes:hover {
+    -fx-border-color: #38bdf8;
+}
+
+#valorEquipamentos,
+#valorClientes,
+#valorLocacoes {
+    -fx-text-fill: #38bdf8;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+#cardEquipamentos Label,
+#cardClientes Label,
+#cardLocacoes Label {
+    -fx-text-fill: #A3AEC2;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-wrap-text: true;
+}
+
+#painelGraficoLocacoes,
+#painelGraficoCategorias {
+    -fx-background-color: #202d42;
+    -fx-border-color: #344966;
+    -fx-border-width: 1px;
+    -fx-border-radius: 15px;
+    -fx-background-radius: 15px;
+    -fx-padding: 15px;
+    -fx-pref-width: 300px;
+    -fx-min-width: 0;
+    -fx-pref-height: 300px;
+}
+
+/* Títulos dos gráficos */
+#tituloGraficoLocacoes,
+#tituloGraficoCategorias {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+/* Gráficos */
+.chart {
+    -fx-background-color: transparent;
+}
+
+.chart-title {
+    -fx-text-fill: white;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
+}
+
+.chart-legend-item {
+    -fx-text-fill: #A3AEC2;
+}
+
+.axis {
+    -fx-tick-label-fill: #A3AEC2;
+}
+
+.axis-label {
+    -fx-text-fill: #A3AEC2;
+}
+
+.chart-plot-background {
+    -fx-background-color: #202d42;
+}
+
+.chart-vertical-grid-lines,
+.chart-horizontal-grid-lines {
+    -fx-stroke: #34445c;
+}
+
+/* Destaque lateral dos indicadores */
+#cardEquipamentos {
+    -fx-border-color: #38bdf8;
+    -fx-border-width: 0 0 0 4px;
+}
+
+#cardClientes {
+    -fx-border-color: #a78bfa;
+    -fx-border-width: 0 0 0 4px;
+}
+
+#cardLocacoes {
+    -fx-border-color: #34d399;
+    -fx-border-width: 0 0 0 4px;
+}
+
+/* Ícones dos indicadores */
+#iconeEquipamentos {
+    -fx-text-fill: #38bdf8;
+    -fx-font-size: 24px;
+}
+
+#iconeClientes {
+    -fx-text-fill: #a78bfa;
+    -fx-font-size: 24px;
+}
+
+#iconeLocacoes {
+    -fx-text-fill: #34d399;
+    -fx-font-size: 24px;
+}
+#usuario {
+    -fx-text-fill: #38bdf8;
+    -fx-background-color: #1e3047;
+    -fx-background-radius: 10px;
+    -fx-padding: 8px 15px;
+}
+
+#iconeUsuario {
+    -fx-font-size: 23px;
+    -fx-text-fill: white;
+}
+
+#nomeUsuario {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+#tipoUsuario {
+    -fx-text-fill: #8492a8;
+    -fx-font-size: 11px;
+}
+
+#botaoAtualizar {
+    -fx-background-color: #263750;
+    -fx-text-fill: #38bdf8;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 15px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+#botaoAtualizar:hover {
+    -fx-background-color: #344966;
+    -fx-text-fill: white;
+}
+#botaoAtualizar {
+    -fx-background-color: transparent;
+    -fx-text-fill: #38bdf8;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-padding: 12px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+#botaoAtualizar:hover {
+    -fx-background-color: #263750;
+    -fx-text-fill: white;
 }
