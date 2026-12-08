@@ -1,16 +1,19 @@
+
 package devisate.devisateconstrucoes;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.geometry.Pos;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.chart.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.*;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -19,92 +22,79 @@ import java.time.LocalDate;
 
 public class DashboardView extends BorderPane {
 
+    @FXML
+    private Button botaoAtualizar;
+
+    @FXML
     private Label totalEquipamento;
+
+    @FXML
     private Label totalClientes;
+
+    @FXML
     private Label totalLocacoes;
+
+    @FXML
+    private VBox painelGraficoLocacoes;
+
+    @FXML
+    private VBox painelGraficoCategorias;
 
     private PieChart graficoCategorias;
     private LineChart<String, Number> graficoLocacoes;
 
     private XYChart.Series<String, Number> serieLocacoes;
+
     public Scene[] scenes;
     public Stage window;
 
     public DashboardView(Stage window, Scene[] scenes) {
 
-        setDashboard();
         this.window = window;
         this.scenes = scenes;
 
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource(
+                        "/devisate/devisateconstrucoes/views/dashboard.fxml"
+                )
+        );
+
+        loader.setRoot(this);
+        loader.setController(this);
+
+        try {
+            loader.load();
+        } catch (IOException e) {
+            throw new RuntimeException("Erro ao carregar dashboard", e);
+        }
+
+        iniciarDashboard();
     }
 
-    private void setDashboard() {
+    private void iniciarDashboard() {
 
-        // Título
-        Label titulo = new Label("Dashboard");
-        titulo.getStyleClass().add("titulo");
+        botaoAtualizar.setOnAction(event -> atualizarDashboard());
 
-        GridPane grid = new GridPane();
-        for (int i = 0; i < 3; i++) {
-            ColumnConstraints col = new ColumnConstraints();
-            col.setHgrow(Priority.ALWAYS);
-            col.setPercentWidth(100.0 / 3.0);
-            grid.getColumnConstraints().add(col);
-        }
-        for (int i = 0; i < 3; i++) {
-            RowConstraints row = new RowConstraints();
-            row.setVgrow(Priority.ALWAYS);
-            row.setPercentHeight(100.0/3.0);
-            grid.getRowConstraints().add(row);
-        }
+        graficoLocacoes = criarGraficoLocacoes(
+                LocalDate.now().getYear()
+        );
 
+        graficoCategorias = criarGrafico();
 
-        BorderPane totalEqui = cardDashboard("Equipamentos cadastrados",0,1);
-        BorderPane totalClien = cardDashboard("Clientes cadastrados",0,2);
-        grid.setHgap(20);
-        grid.setVgap(20);
-        BorderPane totalLoca = cardDashboard("Locações realizadas",0,3);
-        LineChart<String, Number> graficoLinhas = criarGraficoLocacoes(LocalDate.now().getYear());
-        totalLoca.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
-        totalEqui.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
-        totalClien.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
-        PieChart grafico = criarGrafico();
-        grid.add(totalLoca, 0, 0);
-        grid.add(graficoLinhas,0,1,2,1);
-        grid.add(grafico,1,0,2,1);
-        grid.add(totalClien,2,1);
-
-        HBox menu =new HBox(20);
-        menu.setAlignment(Pos.CENTER);
-        Button btnListE =new Button("Equipamentos");
-        btnListE.setOnAction(e->{
-            window.setScene(scenes[1]);
-        });
-        Button btnDash =new Button("Dashboard");
-        btnDash.setOnAction(e->{
-            atualizarDashboard();
-        });
-
-        menu.getChildren().addAll(btnDash,btnListE);
-        // Layout principal
-        setTop(menu);
-        setCenter(grid);
-        getStyleClass().add("fundo");
-
+        painelGraficoLocacoes.getChildren().add(graficoLocacoes);
+        painelGraficoCategorias.getChildren().add(graficoCategorias);
 
         atualizarDashboard();
     }
 
+    @FXML
+    public void abrirEquipamentos() {
 
-    private void ajustarLogo(ImageView imageView, VBox entrada) {
-        if (window.isFullScreen() || window.isMaximized()) {
-            imageView.fitWidthProperty().bind(entrada.widthProperty().multiply(0.25));
-        } else {
-            imageView.fitWidthProperty().bind(entrada.widthProperty().multiply(0.5));
+        if (scenes[2] != null) {
+            window.setScene(scenes[2]);
+            window.setTitle("Equipamentos");
         }
     }
-
-
 
     public PieChart criarGrafico() {
 
@@ -112,25 +102,27 @@ public class DashboardView extends BorderPane {
 
         graficoCategorias.getStyleClass().add("grafico");
 
-        graficoCategorias.setTitle("Locações por categoria");
-
-        graficoCategorias.getStylesheets().add(
-                getClass().getResource(
-                        "/devisate/devisateconstrucoes/css/grafico.css"
-                ).toExternalForm()
+        var css = getClass().getResource(
+                "/devisate/devisateconstrucoes/css/grafico.css"
         );
+
+        if (css != null) {
+            graficoCategorias.getStylesheets().add(
+                    css.toExternalForm()
+            );
+        }
 
         graficoCategorias.setData(buscarLocacoesPorCategoria());
 
         return graficoCategorias;
     }
+
     public void atualizarGraficoPizza() {
 
         ObservableList<PieChart.Data> novosDados =
                 buscarLocacoesPorCategoria();
 
         graficoCategorias.setData(novosDados);
-
     }
 
     public ObservableList<PieChart.Data> buscarLocacoesPorCategoria() {
@@ -139,12 +131,12 @@ public class DashboardView extends BorderPane {
                 FXCollections.observableArrayList();
 
         String sql = """
-        SELECT e.categoria, COUNT(l.id_locacao) AS quantidade
-        FROM locacoes l
-        JOIN vw_mostrar_equipamentos e
-        ON l.id_equipamento = e.id_equipamento
-        GROUP BY e.categoria
-    """;
+                SELECT e.categoria, COUNT(l.id_locacao) AS quantidade
+                FROM locacoes l
+                JOIN vw_mostrar_equipamentos e
+                ON l.id_equipamento = e.id_equipamento
+                GROUP BY e.categoria
+                """;
 
         try (Connection conexao = Conexao.getConexao();
              PreparedStatement smt = conexao.prepareStatement(sql);
@@ -164,7 +156,9 @@ public class DashboardView extends BorderPane {
             }
 
         } catch (SQLException e) {
-            System.out.println("Erro ao buscar categorias: " + e.getMessage());
+            System.out.println(
+                    "Erro ao buscar categorias: " + e.getMessage()
+            );
         }
 
         return dados;
@@ -190,14 +184,17 @@ public class DashboardView extends BorderPane {
 
         graficoLocacoes = new LineChart<>(eixoX, eixoY);
 
-        graficoLocacoes.setTitle("Locações em " + ano);
         graficoLocacoes.setAnimated(false);
 
-        graficoLocacoes.getStylesheets().add(
-                getClass().getResource(
-                        "/devisate/devisateconstrucoes/css/graficolinha.css"
-                ).toExternalForm()
+        var css = getClass().getResource(
+                "/devisate/devisateconstrucoes/css/graficolinha.css"
         );
+
+        if (css != null) {
+            graficoLocacoes.getStylesheets().add(
+                    css.toExternalForm()
+            );
+        }
 
         serieLocacoes = new XYChart.Series<>();
         serieLocacoes.setName("Locações");
@@ -212,28 +209,25 @@ public class DashboardView extends BorderPane {
 
         return graficoLocacoes;
     }
+
     public void atualizarGraficoLocacoes(int ano) {
 
         DashboardDAO dao = new DashboardDAO();
 
         int[] valores = dao.buscarLocacoesPorMes(ano);
 
-        graficoLocacoes.setTitle("Locações em " + ano);
-
         for (int i = 0; i < 12; i++) {
-
             serieLocacoes.getData().get(i).setYValue(valores[i]);
-
         }
     }
 
+    @FXML
     public void atualizarDashboard() {
 
         DashboardDAO dao = new DashboardDAO();
 
         try {
 
-            // Atualiza os cartões
             totalEquipamento.setText(
                     String.valueOf(dao.buscarTotalProdutos())
             );
@@ -246,9 +240,8 @@ public class DashboardView extends BorderPane {
                     String.valueOf(dao.buscarTotalLocacoes())
             );
 
-            // Atualiza os gráficos
             atualizarGraficoPizza();
-            atualizarGraficoLocacoes(2026);
+            atualizarGraficoLocacoes(LocalDate.now().getYear());
 
         } catch (Exception e) {
 
@@ -256,27 +249,5 @@ public class DashboardView extends BorderPane {
                     "Erro ao atualizar dashboard: " + e.getMessage()
             );
         }
-    }
-
-
-    public BorderPane cardDashboard(String label, int info, int tipo) {
-
-        Label total = new Label(label);
-        total.getStyleClass().add("label");
-        Label quantidade = new Label(Integer.toString(info));
-        quantidade.getStyleClass().add("texto-dashboard");
-
-        switch (tipo) {
-            case 1 -> totalEquipamento = quantidade;
-            case 2 -> totalClientes = quantidade;
-            case 3 -> totalLocacoes = quantidade;
-        }
-        BorderPane pane = new BorderPane();
-        pane.setTop(total);
-        BorderPane.setAlignment(total, Pos.CENTER);
-        pane.setCenter(quantidade);
-        pane.getStyleClass().add("card-dashboard");
-        return pane;
-
     }
 }
