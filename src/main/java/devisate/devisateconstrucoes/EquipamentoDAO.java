@@ -1,3 +1,4 @@
+
 package devisate.devisateconstrucoes;
 
 import java.sql.*;
@@ -11,10 +12,12 @@ public class EquipamentoDAO {
         List<Equipamento> equipamentos = new ArrayList<>();
 
         String sql = """
-            SELECT id_equipamento, nome, descricao,
-                   categoria, marca, modelo, codigo, disponível,preco_dia
-            FROM vw_mostrar_equipamentos
-        """;
+                SELECT id_equipamento, nome, descricao,
+                       categoria, marca, modelo, imagem,
+                       disponivel, total, preco_dia,
+                       preco_promocao
+                FROM vw_mostrar_equipamentos
+                """;
 
         try (Connection conexao = Conexao.getConexao();
              PreparedStatement smt = conexao.prepareStatement(sql);
@@ -30,8 +33,10 @@ public class EquipamentoDAO {
                         rs.getString("marca"),
                         rs.getString("modelo"),
                         rs.getString("imagem"),
-                        rs.getInt("disponível"),
-                        rs.getDouble("preco_dia")
+                        rs.getInt("disponivel"),
+                        rs.getInt("total"),
+                        rs.getDouble("preco_dia"),
+                        rs.getDouble("preco_promocao")
                 );
 
                 equipamentos.add(equipamento);
