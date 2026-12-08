@@ -9,10 +9,10 @@
 
 <fx:root type="BorderPane"
          xmlns="http://javafx.com/javafx/23.0.1"
-            xmlns:fx="http://javafx.com/fxml/1"
-            id="dashboard"
-            prefWidth="1440"
-            prefHeight="900">
+         xmlns:fx="http://javafx.com/fxml/1"
+         id="dashboard"
+         prefWidth="1440"
+         prefHeight="900">
 
     <left>
         <VBox id="sidebar" prefWidth="250" spacing="25">
@@ -24,10 +24,15 @@
                     <Label text="MENU PRINCIPAL" id="menuTitulo"/>
 
                     <Button text="▦  Dashboard" id="menuAtivo"/>
+
                     <Button text="🔧  Equipamentos"
                             id="menuEquipamentos"
                             onAction="#abrirEquipamentos"/>
-                    <Button text="👥  Clientes" id="menuClientes"/>
+
+                    <Button text="👥  Clientes"
+                            id="menuClientes"
+                            onAction="#abrirClientes"/>
+
                     <Button text="📋  Empréstimos" id="menuEmprestimos"/>
                     <Button text="🛠  Manutenções" id="menuManutencoes"/>
 
@@ -49,7 +54,6 @@
             <children>
 
                 <HBox id="cabecalho" alignment="CENTER_LEFT">
-
                     <children>
                         <VBox spacing="5">
                             <Label text="Painel Administrativo" id="titulo"/>
