@@ -96,6 +96,15 @@ public class DashboardView extends BorderPane {
         }
     }
 
+    @FXML
+    public void abrirClientes() {
+
+        if (scenes[3] != null) {
+            window.setScene(scenes[3]);
+            window.setTitle("Clientes");
+        }
+    }
+
     public PieChart criarGrafico() {
 
         graficoCategorias = new PieChart();
