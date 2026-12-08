@@ -12,6 +12,8 @@ module devisate.devisateconstrucoes {
 
     requires java.sql;
     requires io.github.cdimascio.dotenv.java;
+    requires javafx.graphics;
+    requires javafx.base;
 
     opens devisate.devisateconstrucoes to javafx.fxml;
     exports devisate.devisateconstrucoes;
