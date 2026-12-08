@@ -13,9 +13,9 @@ import javafx.stage.Stage;
 public class Main extends Application {
 
     Stage window;
-    Scene start, dashboard, create, edit, listaEqui;
+    Scene start, dashboard, create, edit, listaEqui, listaClientes;
 
-    Scene[] scenes = {create, edit, listaEqui};
+    Scene[] scenes = {create, edit, listaEqui, listaClientes};
 
     private DashboardView dashboardView;
 
@@ -48,6 +48,7 @@ public class Main extends Application {
         setStart();
         setDashboard();
         setListaEqui();
+        setListaClientes();
 
         stage.setScene(start);
         stage.setTitle("Entrar");
@@ -130,6 +131,17 @@ public class Main extends Application {
         );
 
         scenes[2] = listaEqui;
+    }
+
+    public void setListaClientes() {
+
+        listaClientes = new Scene(
+                new ClientesView(window, dashboard),
+                1200,
+                750
+        );
+
+        scenes[3] = listaClientes;
     }
 
     public static void main(String[] args) {
